@@ -1,24 +1,24 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/task
-    username: taskuser
-    password: taskpass
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/task}
+    username: ${SPRING_DATASOURCE_USERNAME:taskuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:taskpass}
     driver-class-name: org.postgresql.Driver
     
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: ${SPRING_JPA_SHOW_SQL:true}
     properties:
       hibernate:
-        format_sql: true
+        "[format_sql]": ${SPRING_JPA_FORMAT_SQL:true}
   
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8081/realms/task
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI:http://localhost:8081/realms/task}
         
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 

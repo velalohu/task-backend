@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+.env
+.env.*
+src/main/java/com/example/task/config/[0-9]*_[0-9]*.json

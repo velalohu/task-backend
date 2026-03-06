@@ -3,35 +3,35 @@ services:
     image: postgres:16
     container_name: task-postgres
     environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: taskuser
-      POSTGRES_PASSWORD: taskpass
+      POSTGRES_DB: ${POSTGRES_DB:-keycloak}
+      POSTGRES_USER: ${POSTGRES_USER:-taskuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-taskpass}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
 
   keycloak:
-    image: quay.io/keycloak/keycloak:latest
+    image: quay.io/keycloak/keycloak:${KEYCLOAK_IMAGE_TAG:-latest}
     container_name: task-keycloak
-    command: start-dev
+    command: ${KEYCLOAK_COMMAND:-start-dev}
     environment:
-      KC_LOG_LEVEL: DEBUG
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_LOG_LEVEL: ${KC_LOG_LEVEL:-DEBUG}
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
 
       KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
-      KC_DB_USERNAME: taskuser
-      KC_DB_PASSWORD: taskpass
+      KC_DB_URL: jdbc:postgresql://postgres:5432/${KEYCLOAK_DB_NAME:-keycloak}
+      KC_DB_USERNAME: ${KC_DB_USERNAME:-taskuser}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:-taskpass}
 
      
-      KC_SPI_THEME_CACHE_THEMES: "false"
-      KC_SPI_THEME_CACHE_TEMPLATES: "false"
+      KC_SPI_THEME_CACHE_THEMES: ${KC_SPI_THEME_CACHE_THEMES:-false}
+      KC_SPI_THEME_CACHE_TEMPLATES: ${KC_SPI_THEME_CACHE_TEMPLATES:-false}
 
     ports:
-      - "8081:8080"
+      - "${KEYCLOAK_HOST_PORT:-8081}:8080"
 
     depends_on:
       - postgres
